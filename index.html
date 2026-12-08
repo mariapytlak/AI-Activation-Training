@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive walkthrough of the QA audit flow, with gaps and proposed fixes.">
+  <title>QA Audit Flow – Interactive Walkthrough</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="brand">EQUINIX &nbsp;|&nbsp; QUALITY ASSURANCE TEAM &nbsp;|&nbsp; CUSTOMER SUPPORT</div>
+    <h1>QA Audit Flow</h1>
+    <div class="sub">Guided walkthrough · 11 stops · about 2:45 · press <b>Play</b>, or click any step in the diagram to jump to it</div>
+    <div class="thesis"><b>In one line:</b> every audit ends either in a corrected score or in a coaching conversation with agreed next steps. Orange badges mark the gaps to close.</div>
+  </header>
+
+  <div class="wrapbar"><div class="bar">
+    <span class="lbl">Process</span><span class="month">Current state</span>
+    <span class="lbl">Owner</span>
+    <div class="legend" aria-label="Owner legend">
+      <span><span class="dot" style="background:var(--red)"></span>QA team</span>
+      <span><span class="dot" style="background:var(--purple)"></span>Team Lead</span>
+      <span><span class="dot" style="background:var(--violet)"></span>TL + Agent</span>
+      <span><span class="dot" style="background:var(--carbon)"></span>Agent</span>
+      <span><span class="badge-key">!2</span>Number of gaps at that step</span>
+    </div>
+  </div></div>
+
+  <main>
+    <section class="card stage" aria-label="Process diagram">
+      <div class="sh"><span class="tg">Flow</span><h2>How an audit moves</h2></div>
+      <svg id="flow" class="showgaps" viewBox="30 50 850 610" role="img"
+           aria-label="QA audit flow diagram with seven steps, a dispute loop and a coaching path">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#BDC1CA"/></marker>
+          <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#A20238"/></marker>
+        </defs>
+        <g id="edges"></g>
+        <g id="nodes"></g>
+        <circle id="token" class="token" r="9"/>
+        <text x="40" y="640" class="participants">Participants: Agents, QA team, Team Leads (TL)</text>
+      </svg>
+    </section>
+
+    <section class="card panel">
+      <div class="meta"><span id="pcount">Stop 1 of 11</span><span id="pphase">Overview</span></div>
+      <div class="progress" role="progressbar" aria-label="Walkthrough progress"><div id="pbar"></div></div>
+      <div id="pbody" aria-live="polite"></div>
+      <div class="controls">
+        <button type="button" id="prev" aria-label="Previous step">◀ Back</button>
+        <button type="button" id="play" class="primary" aria-label="Play or pause walkthrough">▶ Play</button>
+        <button type="button" id="next" aria-label="Next step">Next ▶</button>
+        <button type="button" id="restart">↺ Restart</button>
+        <label class="toggle"><input type="checkbox" id="gapsToggle" checked> Show gap badges</label>
+        <span class="timer" id="timer">0:00 / 2:45</span>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">This walkthrough needs JavaScript. Please open it in a modern browser with JavaScript enabled.</p></noscript>
+
+  <footer>
+    <b>How to use.</b> <kbd>←</kbd> <kbd>→</kbd> move between steps · <kbd>Space</kbd> plays or pauses · Autoplay spends 15 seconds on each stop and pauses when you navigate manually.<br><br>
+    <b>Source.</b> The diagram follows the hand-drawn QA Audit Flow, and the text follows the process brief.
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
